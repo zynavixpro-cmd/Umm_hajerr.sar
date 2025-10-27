@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>🚀 عرض مغلق خلال 24 ساعة</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root{--neon:#00f3ff;--neon2:#ff00c8;--bg:#0f0c29;--radius:15px}
+        *{box-sizing:border-box;margin:0;padding:0;font-family:'Tajawal',sans-serif}
+        body{background:linear-gradient(135deg,var(--bg),#302b63,#24243e);color:#fff;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px}
+        .top-bar{position:absolute;top:0;left:0;right:0;background:rgba(0,0,0,.25);backdrop-filter:blur(5px);padding:10px;font-size:13px;display:flex;align-items:center;justify-content:center;gap:8px;animation:pulse 2s infinite}
+        @keyframes pulse{50%{opacity:.7}}
+        .card{background:rgba(255,255,255,.05);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.1);border-radius:var(--radius);padding:50px 35px;max-width:580px;width:90%;box-shadow:0 25px 50px rgba(0,0,0,.3)}
+        h1{font-size:32px;margin-bottom:10px;background:linear-gradient(90deg,var(--neon),var(--neon2));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+        .sub{font-size:16px;color:#e0e0e0;margin-bottom:25px;line-height:1.7}
+        .trust{display:flex;justify-content:center;gap:15px;margin-bottom:25px;flex-wrap:wrap}
+        .trust span{background:rgba(0,0,0,.3);padding:6px 14px;border-radius:20px;font-size:12px;display:flex;align-items:center;gap:6px}
+        .trust i{color:var(--neon)}
+        .circle{position:relative;width:140px;height:140px;margin:20px auto}
+        svg circle{fill:none;stroke:rgba(255,255,255,.1);stroke-width:10}
+        .progress{stroke:var(--neon);stroke-linecap:round;transition:stroke-dashoffset 1s linear}
+        .num{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-size:42px;font-weight:700}
+        .cta{background:var(--neon);color:var(--bg);border:none;width:100%;padding:16px;font-size:20px;font-weight:700;border-radius:var(--radius);cursor:pointer;transition:.4s;box-shadow:0 0 20px var(--neon)}
+        .cta:hover{transform:scale(1.03);box-shadow:0 0 30px var(--neon)}
+        .cta:disabled{background:#555;color:#aaa;box-shadow:none;cursor:not-allowed}
+        footer{margin-top:25px;font-size:11px;color:#aaa}
+        footer a{color:var(--neon);text-decoration:none}
+    </style>
+</head>
+<body>
+<div class="top-bar"><i class="fa-solid fa-bell"></i><span>🔥 عدد محدود من المقاعد – العرض ينتهي خلال 24 ساعة</span></div>
+<div class="card">
+    <div class="trust">
+        <span><i class="fa-solid fa-lock"></i> SSL محمي</span>
+        <span><i class="fa-solid fa-shield-halved"></i> تم التحقق</span>
+        <span><i class="fa-solid fa-headset"></i> دعم 24/7</span>
+    </div>
+    <h1>عرض مغلق قريباً</h1>
+    <p class="sub">لا تفوّت فرصة الربح السريع! اضغط الآن وابدأ تحقيق أول 100$ خلال 48 ساعة بأدواتنا المجانية.</p>
+    <div class="circle">
+        <svg width="140" height="140"><circle cx="70" cy="70" r="60"></circle><circle class="progress" cx="70" cy="70" r="60" stroke-dasharray="377" stroke-dashoffset="377" id="prog"></circle></svg>
+        <div class="num" id="num">7</div>
+    </div>
+    <button class="cta" id="cta" disabled>سيتم التحويل تلقائياً...</button>
+    <footer>بالمتابعة فإنك توافق على <a href="#">الشروط</a> و<a href="#">الخصوصية</a>.</footer>
+</div>
+<script>
+    const cpaLink = "https://savebig.pro/a/BBOr3fVZZHN832";
+    let sec = 7;
+    const prog = document.getElementById('prog');
+    const num  = document.getElementById('num');
+    const cta  = document.getElementById('cta');
+    const total = 377;
+    const t = setInterval(()=>{
+        sec--;
+        prog.style.strokeDashoffset = total - (total*(7-sec)/7);
+        num.textContent = sec;
+        if(sec<=0){
+            clearInterval(t);
+            cta.innerHTML = '<i class="fa-solid fa-fire"></i> احجز مقعدك المجاني الآن';
+            cta.disabled = false;
+            cta.onclick = ()=> window.location.href = cpaLink;
+            setTimeout(()=> window.location.href = cpaLink, 800);
+        }
+    },1000);
+</script>
+</body>
+</html>
